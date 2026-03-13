@@ -1,0 +1,25 @@
+CREATE DATABASE airline_db;
+
+USE airline_db;
+
+CREATE TABLE flight (
+    flight_id INT PRIMARY KEY AUTO_INCREMENT,
+    flight_name VARCHAR(100),
+    source VARCHAR(100),
+    destination VARCHAR(100),
+    seats_available INT
+);
+
+CREATE TABLE passenger (
+    passenger_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    email VARCHAR(100)
+);
+
+CREATE TABLE reservation (
+    reservation_id INT PRIMARY KEY AUTO_INCREMENT,
+    flight_id INT,
+    passenger_id INT,
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id),
+    FOREIGN KEY (passenger_id) REFERENCES passenger(passenger_id)
+);
